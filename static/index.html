@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CutBrief — Video strategy, hook lab, and 5-second editing briefs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">CB</span>
+        <div>
+          <div class="brand-name">CutBrief</div>
+          <div class="brand-sub">Content research to editing brief</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Workspace modules">
+        <button type="button" class="nav-tab active" data-tab="miner">1. Comment miner</button>
+        <button type="button" class="nav-tab" data-tab="hook">2. Hook &amp; thumbnail lab</button>
+        <button type="button" class="nav-tab" data-tab="blueprint">3. 5s editing blueprint</button>
+        <button type="button" class="nav-tab" data-tab="saved">Saved briefs <span id="saved-count" class="badge">0</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-demo" class="btn btn-ghost">Load sample</button>
+        <button type="button" id="btn-settings" class="btn btn-outline">API key</button>
+        <a id="synccut-cta" href="https://iftekharedits.pro.bd/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Hire SyncCut</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="status-banner" class="banner hidden"></section>
+
+    <!-- TAB 1: COMMENT MINER -->
+    <section id="tab-miner" class="tab-panel active">
+      <div class="panel-head">
+        <div>
+          <h1>Audience and comment miner</h1>
+          <p class="muted">Paste any YouTube video or competitor link to pull viewer questions, objections, and five next video topics.</p>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <div class="grid-3">
+          <div class="field span-2">
+            <label for="yt-url">YouTube video or Shorts URL</label>
+            <input id="yt-url" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+          </div>
+          <div class="field">
+            <label for="biz-niche">Business niche</label>
+            <input id="biz-niche" type="text" value="B2B service &amp; creator" placeholder="e.g. Roofing, SaaS, Fitness" />
+          </div>
+        </div>
+        <div class="row-actions">
+          <button type="button" id="btn-fetch-yt" class="btn btn-outline">Fetch video &amp; comments</button>
+          <button type="button" id="btn-run-miner" class="btn btn-primary">Analyze audience &amp; ideas</button>
+          <span id="miner-meta" class="muted mono-sm"></span>
+        </div>
+      </div>
+
+      <div id="yt-preview-card" class="card yt-meta hidden">
+        <img id="yt-thumb" src="" alt="Video thumbnail" />
+        <div class="yt-meta-body">
+          <h2 id="yt-title"></h2>
+          <p id="yt-channel" class="muted"></p>
+          <p id="yt-stats" class="mono-sm"></p>
+        </div>
+      </div>
+
+      <div id="miner-results" class="results-stack hidden">
+        <div class="card">
+          <h3>Audience summary</h3>
+          <p id="miner-summary"></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Top viewer questions</h3>
+            <div id="miner-questions" class="list-stack"></div>
+          </div>
+          <div class="card">
+            <h3>Viewer pain points</h3>
+            <div id="miner-pains" class="list-stack"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Five next video ideas</h3>
+          <div id="miner-ideas" class="ideas-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HOOK & THUMBNAIL LAB -->
+    <section id="tab-hook" class="tab-panel">
+      <div class="panel-head">
+        <div>
+          <h1>Hook and thumbnail lab</h1>
+          <p class="muted">Test how your title and thumbnail look on mobile feeds, then score your first 30 seconds for retention risk.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card form-card">
+          <div class="field">
+            <label for="hook-title">Video title <span id="title-char-count" class="mono-sm muted">0 / 55 chars</span></label>
+            <input id="hook-title" type="text" placeholder="How we cut editing time in half for 12 clients" />
+          </div>
+          <div class="field">
+            <label for="hook-goal">Business goal</label>
+            <input id="hook-goal" type="text" value="Book discovery calls or sell product" />
+          </div>
+          <div class="field">
+            <label for="hook-script">Opening 30-second script</label>
+            <textarea id="hook-script" rows="5" placeholder="Paste the exact words you plan to say in the first 30 seconds..."></textarea>
+          </div>
+          <div class="field">
+            <label for="thumb-upload">Thumbnail image (optional)</label>
+            <div class="row-actions">
+              <input id="thumb-upload" type="file" accept="image/png,image/jpeg,image/webp" />
+              <input id="thumb-url" type="url" placeholder="Or paste image URL" />
+            </div>
+          </div>
+          <div class="row-actions">
+            <button type="button" id="btn-run-hook" class="btn btn-primary">Run retention &amp; hook audit</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="preview-head">
+            <h3>Live feed preview</h3>
+            <div class="pill-group">
+              <button type="button" class="pill active" data-preview-mode="mobile">Mobile</button>
+              <button type="button" class="pill" data-preview-mode="desktop">Desktop</button>
+              <button type="button" class="pill" data-preview-theme="light">Light</button>
+              <button type="button" class="pill" data-preview-theme="dark">Dark</button>
+            </div>
+          </div>
+          <div id="feed-preview-box" class="feed-preview mobile light">
+            <div class="yt-card-sim">
+              <div class="yt-thumb-sim">
+                <img id="sim-thumb-img" src="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="Thumbnail preview" />
+                <span class="yt-duration">08:42</span>
+              </div>
+              <div class="yt-info-sim">
+                <div class="yt-avatar-sim">SC</div>
+                <div>
+                  <div id="sim-title-text" class="yt-title-sim">Your video title appears here</div>
+                  <div class="yt-sub-sim">Your Channel · 14K views · 2 hours ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p id="title-truncation-note" class="muted mono-sm mt-8"></p>
+        </div>
+      </div>
+
+      <div id="hook-results" class="results-stack hidden">
+        <div class="grid-4" id="hook-scores"></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Retention drop risks</h3>
+            <div id="hook-risks" class="list-stack"></div>
+          </div>
+          <div class="card">
+            <h3>Higher-CTR title rewrites</h3>
+            <div id="hook-titles" class="list-stack"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Spoken hook rewrites</h3>
+          <div id="hook-rewrites" class="ideas-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 5-SECOND EDITING BLUEPRINT -->
+    <section id="tab-blueprint" class="tab-panel">
+      <div class="panel-head">
+        <div>
+          <h1>5-second editing blueprint</h1>
+          <p class="muted">Generate a timecoded beat sheet with spoken lines, on-screen text, B-roll shots, and cut pacing for your editor.</p>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <div class="grid-3">
+          <div class="field span-2">
+            <label for="bp-topic">Video topic</label>
+            <input id="bp-topic" type="text" placeholder="3 mistakes costing roofing companies leads on Reels" />
+          </div>
+          <div class="field">
+            <label for="bp-format">Video format</label>
+            <select id="bp-format">
+              <option value="Short-form (Reels / Shorts / TikTok, 45-60s)">Short-form (45-60s)</option>
+              <option value="Paid Video Ad (Meta / YouTube, 30s)">Paid Video Ad (30s)</option>
+              <option value="YouTube Talking Head Intro & Structure (8-10m)">YouTube Video (8-10m)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bp-hook">Opening hook</label>
+          <input id="bp-hook" type="text" placeholder="Most contractors lose 60% of viewers in the first 3 seconds." />
+        </div>
+        <div class="field">
+          <label for="bp-notes">Rough script or bullet points (optional)</label>
+          <textarea id="bp-notes" rows="4" placeholder="Add your key talking points, proof, or offer..."></textarea>
+        </div>
+        <div class="row-actions">
+          <button type="button" id="btn-run-blueprint" class="btn btn-primary">Generate 5s editing blueprint</button>
+        </div>
+      </div>
+
+      <div id="blueprint-results" class="results-stack hidden">
+        <div class="card">
+          <div class="bp-header">
+            <div>
+              <h2 id="bp-result-title"></h2>
+              <p id="bp-pacing-rule" class="muted"></p>
+            </div>
+            <div class="row-actions">
+              <button type="button" id="btn-copy-md" class="btn btn-outline">Copy Markdown</button>
+              <button type="button" id="btn-download-csv" class="btn btn-outline">Export CSV</button>
+              <button type="button" id="btn-save-brief" class="btn btn-outline">Save brief</button>
+              <a id="bp-hire-syncut" href="https://iftekharedits.pro.bd/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Send to SyncCut editor</a>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="bp-table">
+              <thead>
+                <tr>
+                  <th>Timecode</th>
+                  <th>Goal</th>
+                  <th>Spoken line</th>
+                  <th>On-screen text</th>
+                  <th>Visual / B-roll</th>
+                  <th>SFX &amp; cut</th>
+                </tr>
+              </thead>
+              <tbody id="bp-beats-body"></tbody>
+            </table>
+          </div>
+
+          <div class="cta-box mt-12">
+            <strong>End screen CTA:</strong> <span id="bp-cta-text"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SAVED BRIEFS -->
+    <section id="tab-saved" class="tab-panel">
+      <div class="panel-head">
+        <div>
+          <h1>Saved briefs</h1>
+          <p class="muted">Briefs saved in this browser for your team or editors.</p>
+        </div>
+      </div>
+      <div id="saved-list" class="ideas-grid"></div>
+    </section>
+  </main>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>AI provider key</h3>
+        <button type="button" id="btn-close-settings" class="btn btn-ghost">Close</button>
+      </div>
+      <p class="muted">Paste an OpenAI or Gemini API key. It stays in your browser local storage and is sent only when you run an audit.</p>
+      <div class="field">
+        <label for="cfg-provider">Provider</label>
+        <select id="cfg-provider">
+          <option value="auto">Auto-detect from key</option>
+          <option value="openai">OpenAI (gpt-4o-mini)</option>
+          <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cfg-apikey">API key</label>
+        <input id="cfg-apikey" type="password" placeholder="sk-... or AIza..." />
+      </div>
+      <div class="row-actions">
+        <button type="button" id="btn-save-settings" class="btn btn-primary">Save key</button>
+        <button type="button" id="btn-clear-settings" class="btn btn-outline">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
